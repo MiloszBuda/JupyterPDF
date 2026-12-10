@@ -1,0 +1,146 @@
+{
+  "name": "jupyter-pdf",
+  "displayName": "Jupyter PDF",
+  "description": "Export Jupyter Notebooks (.ipynb) to PDF and HTML in classic Jupyter style — no Python or LaTeX required, with dynamic page sizing.",
+  "version": "1.0.0",
+  "publisher": "jupyter-pdf",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Notebooks",
+    "Other"
+  ],
+  "keywords": [
+    "jupyter",
+    "ipynb",
+    "pdf",
+    "export",
+    "notebook",
+    "html",
+    "markdown pdf"
+  ],
+  "activationEvents": [
+    "onNotebook:jupyter-notebook"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jupyter-pdf.exportPdf",
+        "title": "Export (pdf)",
+        "category": "Jupyter PDF",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "jupyter-pdf.exportHtml",
+        "title": "Export (html)",
+        "category": "Jupyter PDF",
+        "icon": "$(code)"
+      }
+    ],
+    "menus": {
+      "notebook/editor/title": [
+        {
+          "command": "jupyter-pdf.exportPdf",
+          "when": "notebookType == jupyter-notebook",
+          "group": "navigation@100"
+        },
+        {
+          "command": "jupyter-pdf.exportHtml",
+          "when": "notebookType == jupyter-notebook",
+          "group": "1_export@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "jupyter-pdf.exportPdf",
+          "when": "resourceExtname == .ipynb",
+          "group": "jupyter-pdf@1"
+        },
+        {
+          "command": "jupyter-pdf.exportHtml",
+          "when": "resourceExtname == .ipynb",
+          "group": "jupyter-pdf@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Jupyter PDF",
+      "properties": {
+        "jupyter-pdf.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a local Chrome, Edge, Brave, or Chromium executable. Auto-detected when left empty."
+        },
+        "jupyter-pdf.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Target directory for exported PDF/HTML files. Defaults to the same directory as the source .ipynb file."
+        },
+        "jupyter-pdf.displayFooter": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display discrete page numbers (e.g. 1 / 5) at the bottom of PDF pages."
+        },
+        "jupyter-pdf.displayHeader": {
+          "type": "boolean",
+          "default": false,
+          "description": "Display a header (notebook title and date) at the top of PDF pages."
+        },
+        "jupyter-pdf.margins.top": {
+          "type": "string",
+          "default": "14mm",
+          "description": "Top PDF page margin (e.g. 14mm, 1.5cm, 0.5in)."
+        },
+        "jupyter-pdf.margins.bottom": {
+          "type": "string",
+          "default": "16mm",
+          "description": "Bottom PDF page margin (e.g. 16mm)."
+        },
+        "jupyter-pdf.margins.left": {
+          "type": "string",
+          "default": "12mm",
+          "description": "Left PDF page margin (e.g. 12mm)."
+        },
+        "jupyter-pdf.margins.right": {
+          "type": "string",
+          "default": "12mm",
+          "description": "Right PDF page margin (e.g. 12mm)."
+        },
+        "jupyter-pdf.styles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "List of additional CSS file paths (absolute or workspace-relative) injected when rendering notebooks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-export.mjs",
+    "package": "npm run build && npx @vscode/vsce package --allow-missing-repository -o jupyter-pdf-1.0.0.vsix"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0",
+    "puppeteer-core": "^24.4.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.13.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.0",
+    "pdf-lib": "^1.17.1",
+    "typescript": "^5.7.3"
+  }
+}
